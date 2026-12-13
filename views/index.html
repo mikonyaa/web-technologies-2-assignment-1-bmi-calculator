@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BMI Calculator</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <h1>BMI Calculator</h1>
+    </header>
+
+    <div class="layout">
+      <form class="calculator" action="/calculate-bmi" method="post">
+        <div class="field">
+          <label for="weight">Weight <span>(kg)</span></label>
+          <input type="number" id="weight" name="weight" min="0" step="any" value="{{weight}}" placeholder="70" required>
+        </div>
+
+        <div class="field">
+          <label for="height">Height <span>(m)</span></label>
+          <input type="number" id="height" name="height" min="0" step="any" value="{{height}}" placeholder="1.75" required>
+        </div>
+
+        <button type="submit">Calculate BMI</button>
+      </form>
+
+      {{feedback}}
+    </div>
+  </main>
+  <script>
+    const form = document.querySelector("form");
+
+    form.addEventListener("input", (event) => {
+      event.target.setCustomValidity("");
+    });
+
+    form.addEventListener("submit", (event) => {
+      for (const input of form.querySelectorAll("input")) {
+        if (!Number.isFinite(input.valueAsNumber) || input.valueAsNumber <= 0) {
+          event.preventDefault();
+          input.setCustomValidity("Enter a number greater than 0.");
+          input.reportValidity();
+          return;
+        }
+      }
+    });
+  </script>
+</body>
+</html>

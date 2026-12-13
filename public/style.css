@@ -1,0 +1,181 @@
+:root {
+  color-scheme: light;
+  --background: #f2f5f4;
+  --text: #172a25;
+  --muted: #4c635c;
+  --border: #d5e1dc;
+  --accent: #1d5c4b;
+  --accent-dark: #16473a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+.page {
+  max-width: 54rem;
+  margin: 0 auto;
+  padding: 4.5rem 1.5rem 2.5rem;
+}
+
+.intro {
+  margin-bottom: 1.75rem;
+}
+
+.intro h1 {
+  margin: 0 0 0.35rem;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+.feedback p {
+  margin: 0;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.calculator,
+.feedback {
+  padding: 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+}
+
+.calculator {
+  display: grid;
+  gap: 1.1rem;
+  background: #fff;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+label {
+  font-weight: 650;
+}
+
+label span {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+input,
+button {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.5rem;
+  font: inherit;
+}
+
+input {
+  min-width: 0;
+  border: 1px solid #aabdb4;
+  background: #fff;
+  color: var(--text);
+}
+
+input::placeholder {
+  color: #5d7068;
+}
+
+button {
+  margin-top: 0.15rem;
+  border: 1px solid transparent;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--accent-dark);
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.feedback {
+  background: #e8efeb;
+  color: var(--muted);
+}
+
+.feedback h2 {
+  margin: 0 0 0.45rem;
+  color: var(--text);
+  font-size: 1.2rem;
+}
+
+.result h2,
+.error h2 {
+  color: inherit;
+}
+
+.result .bmi-value {
+  margin: 0.65rem 0 0.25rem;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 750;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.bmi-category {
+  font-weight: 650;
+}
+
+.result[data-category="Underweight"] {
+  border-color: #bcd5ee;
+  background: #e9f2fc;
+  color: #174878;
+}
+
+.result[data-category="Normal weight"] {
+  border-color: #b9dbc9;
+  background: #e5f4eb;
+  color: #19543d;
+}
+
+.result[data-category="Overweight"] {
+  border-color: #ebd490;
+  background: #fcf1d2;
+  color: #624403;
+}
+
+.result[data-category="Obese"],
+.error {
+  border-color: #e9bfc1;
+  background: #fbecec;
+  color: #842f37;
+}
+
+@media (max-width: 40rem) {
+  .page {
+    padding: 2.25rem 1rem 1.5rem;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .calculator,
+  .feedback {
+    padding: 1.25rem;
+  }
+}
