@@ -1,91 +1,78 @@
-# Assignment 1 — Server-Side Programming Fundamentals with Node.js
+# Assignment 1 — BMI Calculator
 
-## BMI Calculator with Routing in Node.js
-
-**Student name** — Meiram Bakhytzhan
-
-**Group** — SE-2508
+**Subject:** Web Technologies 2  
+**Student:** Meiram Bakhytzhan  
+**Group:** SE-2508
 
 ## Objective
 
-Build a small web app to learn how a Node.js server handles HTTP requests. The app takes weight and height and shows the body mass index (BMI) and its category.
+The goal of this assignment is to learn how to use Node.js, Express and HTTP requests by making a simple BMI calculator.
 
-## How to run the app
+## 1. Project setup
 
-Open the project folder in a terminal. With Node.js and npm installed, run the following commands.
+The project was created with `npm init -y`. Express was installed with `npm install express`.
 
-```bash
-npm ci
-npm start
-```
+![Project setup](screenshots/01-npm-init.png)
 
-Open [http://127.0.0.1:3000](http://127.0.0.1:3000). Press Ctrl+C to stop the server.
+![Express installation](screenshots/02-install-express.png)
 
-If another app uses that address on a Mac or Linux computer, run `BMI_HOST=::1 npm start` and open [http://[::1]:3000](http://[::1]:3000). The setup in the screenshots uses this second address.
+## 2. Express server
 
-## Step 1 — Start the Node.js project
+The server runs on port 3000. The project uses HTML for the form and CSS for the design.
 
-I checked that Node.js was installed and ran `npm init -y` to create `package.json`.
+![Project structure](screenshots/03-project-structure.png)
 
-![Terminal after npm init -y](screenshots/01-npm-init.png)
+![Express setup](screenshots/03b-express-setup.png)
 
-## Step 2 — Install Express
+![Running server](screenshots/04-server-start.png)
 
-I ran `npm install express`. The package lock saves the versions used by the project.
+## 3. Routes and form
 
-![Terminal after installing Express](screenshots/02-install-express.png)
+The GET route shows the form. The POST route sends the weight and height to the server. Express middleware reads the form data through `req.body`.
 
-## Step 3 — Set up the server and project files
+![Routes](screenshots/05-routes.png)
 
-`server.js` starts Express on port 3000. The HTML form is in `views/index.html`, and the styles are in `public/style.css`. The `.gitignore` file keeps `node_modules` out of Git.
+![BMI form](screenshots/06-home.png)
 
-![Project folders and files in Terminal](screenshots/03-project-structure.png)
+## 4. Input validation
 
-![Express and middleware setup in the editor](screenshots/03b-express-setup.png)
+Weight and height must be valid numbers greater than zero. Both the browser and the server check the input. If the input is wrong, an error message appears.
 
-![Server running on port 3000 in Terminal](screenshots/04-server-start.png)
+![Invalid input](screenshots/07-server-validation.png)
 
-## Step 4 — Add the form and routes
+## 5. BMI calculation
 
-`GET /` opens the form. The user enters weight in kilograms and height in meters. The form sends both values to `POST /calculate-bmi`. The middleware `express.urlencoded({ extended: true })` makes the form data available in `req.body`.
+BMI is calculated by dividing weight in kilograms by height in meters squared.
 
-![GET and POST routes in the editor](screenshots/05-routes.png)
+- Underweight: below 18.5
+- Normal weight: 18.5 to below 25
+- Overweight: 25 to below 30
+- Obese: 30 or more
 
-![BMI calculator form before entering values](screenshots/06-home.png)
+Each category has a different color.
 
-## Step 5 — Check both inputs
+### Underweight
 
-The browser checks the two fields before it sends the form. The server also checks that both values are present, finite, and greater than zero. If the server gets a bad value, it returns the form with a clear message and HTTP status 400.
+![Underweight](screenshots/08-underweight.png)
 
-![Error shown by the server when it receives zero for weight](screenshots/07-server-validation.png)
+### Normal weight
 
-## Step 6 — Calculate and show BMI
+![Normal weight](screenshots/09-normal.png)
 
-The server divides the weight by the height twice. For example, `70 / 1.75 / 1.75` gives about `22.86`. It keeps 15 significant digits to avoid small number errors near a limit. For example, 64 kg and 1.6 m give a BMI of 25. The server picks the category before it rounds the number for the page.
+### Overweight
 
-| BMI | Category | Color |
-| --- | --- | --- |
-| Below 18.5 | Underweight | Blue |
-| 18.5 to below 25 | Normal weight | Green |
-| 25 to below 30 | Overweight | Yellow |
-| 30 or more | Obese | Red |
+![Overweight](screenshots/10-overweight.png)
 
-If rounding would move the result to the next category, the page shows it as below the limit, for example `< 25.00`.
+### Obese
 
-![Underweight result for 50 kg and 1.75 m](screenshots/08-underweight.png)
+![Obese](screenshots/11-obese.png)
 
-![Normal weight result for 70 kg and 1.75 m](screenshots/09-normal.png)
+## 6. Mobile design
 
-![Overweight result for 82 kg and 1.75 m](screenshots/10-overweight.png)
+The page also works on smaller screens.
 
-![Obese result for 95 kg and 1.75 m](screenshots/11-obese.png)
+![Mobile view](screenshots/12-mobile.png)
 
-## Step 7 — Check the layout and results
+## Summary
 
-On a phone, the result goes below the form. In Chrome I checked all four categories, values around 18.5, 25, and 30, and blank, zero, negative, and invalid inputs. I also checked the layout at widths from 320 to 1200 pixels.
-
-![Form and result on a 390 px wide mobile screen](screenshots/12-mobile.png)
-
-## Summary and reflection
-
-I started with the server and form, then added the input checks, BMI result, and styles. The tests near the limits showed why the app picks a category before it rounds the result for the page.
+The project uses Node.js and Express to receive form data, check the input and calculate BMI. The main parts of this assignment are GET and POST routes, middleware and server-side validation.
